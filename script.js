@@ -51,37 +51,48 @@ const createPlayer = function(name, marker) {
     return { name, marker, updateScore, getScore }
 }
 
-const player1 = createPlayer("Bobi", "X")
-const player2 = createPlayer("Gagic", "O")
+const gameControler = function() {
+    let playerToMove = null
+    let firstPlayer = null
+    let secondPlayer = null
 
-const gameControler = function(board, p1, p2) {
-    let playerToMove = p1
+    const startMatch = function(p1, p2) {
+        firstPlayer = p1
+        secondPlayer = p2
+
+        playerToMove = firstPlayer
+
+        return `Match begins. ${playerToMove.name}'s move:`
+    }
 
     const makeMove = function(pos) {
-        board.updateState(pos, playerToMove.marker)
+        gameboard.updateState(pos, playerToMove.marker)
         let outcome = ""
 
-        if (board.someoneWon()) {
+        if (gameboard.someoneWon()) {
             outcome = `${playerToMove.name} has won!`
             playerToMove.updateScore()
         }
-        else if (board.isFull()) {
+        else if (gameboard.isFull()) {
             outcome = "It's a tie."
         }
         else {
-            if (playerToMove == p1) playerToMove = p2
-            else playerToMove = p1
+            if (playerToMove == firstPlayer) playerToMove = secondPlayer
+            else playerToMove = firstPlayer
             outcome = `${playerToMove.name}'s move:`
         }
 
         return outcome
     }
 
-    return { makeMove }
-} (gameboard, player1, player2)
+    return { makeMove, startMatch }
+} ()
 
-console.log(`${player1.name}'s move:`)
 
+const player1 = createPlayer("Bobi", "X")
+const player2 = createPlayer("Gagic", "O")
+
+console.log(gameControler.startMatch(player1, player2))
 console.log(gameControler.makeMove("top-mid"))
 console.log(gameControler.makeMove("bot-mid"))
 console.log(gameControler.makeMove("top-left"))
