@@ -1,0 +1,29 @@
+* {
+    margin: 0;
+    padding: 0;
+    border: black 1px solid;
+    text-align: center;
+}
+
+.main {
+    margin: auto;
+    width: 480px;
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+}
+
+.gameboard {
+    width: 480px;
+    height: 480px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+    grid-template-rows: repeat(3, minmax(120px, 1fr));
+}
+
+.tile {
+    display: grid;
+    place-content: center;
+}
