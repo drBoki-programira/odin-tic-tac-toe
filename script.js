@@ -1,41 +1,30 @@
 const gameboard = function() {
-    const state = [["", "", ""], ["", "", ""], ["", "", ""]]
+    const state = ["", "", "", "", "", "", "", "", ""]
 
     const getState = () => state
 
     const updateState = function(position, marker) {
-        const [row, column] = position.split("-")
-        let rowNumber = 0  // row == "top"
-        let columnNumber = 0  // column == "left"
-        if (row == "mid") rowNumber = 1
-        else if (row == "bot") rowNumber = 2
-        if (column == "mid") columnNumber = 1
-        else if (column == "right") columnNumber = 2
-
-        state[rowNumber][columnNumber] = marker
+        state[position] = marker
     }
 
     const isFull = function() {
-        const allRows = state.map((row) => row.every(Boolean))
-        return allRows.every(Boolean)
+        return state.every(Boolean)
     }
 
     const someoneWon = function() {
-        return  (state[0][0] && state[0][0] === state[0][1] && state[0][1] === state[0][2]) ||
-                (state[1][0] && state[1][0] === state[1][1] && state[1][1] === state[1][2]) ||
-                (state[2][0] && state[2][0] === state[2][1] && state[2][1] === state[2][2]) ||
-                (state[0][0] && state[0][0] === state[1][0] && state[1][0] === state[2][0]) ||
-                (state[0][1] && state[0][1] === state[1][1] && state[1][1] === state[2][1]) ||
-                (state[0][2] && state[0][2] === state[1][2] && state[1][2] === state[2][2]) ||
-                (state[0][0] && state[0][0] === state[1][1] && state[1][1] === state[2][2]) ||
-                (state[2][0] && state[2][0] === state[1][1] && state[1][1] === state[0][2])    
+        return  (state[0] && state[0] === state[1] && state[1] === state[2]) ||
+                (state[3] && state[3] === state[4] && state[4] === state[5]) ||
+                (state[6] && state[6] === state[7] && state[7] === state[8]) ||
+                (state[0] && state[0] === state[3] && state[3] === state[6]) ||
+                (state[1] && state[1] === state[4] && state[4] === state[7]) ||
+                (state[2] && state[2] === state[5] && state[5] === state[8]) ||
+                (state[0] && state[0] === state[4] && state[4] === state[8]) ||
+                (state[2] && state[2] === state[4] && state[4] === state[6])    
     }
 
     const reset = function() {
-        for (let i = 0; i < 3; i++) {
-            for (let j = 0; j < 3; j++) {
-                state[i][j] = ""
-            }
+        for (let i = 0; i < 9; i++) {
+            state[i] = ""
         }
     }
 
@@ -55,53 +44,116 @@ const gameControler = function() {
     let playerToMove = null
     let firstPlayer = null
     let secondPlayer = null
+    let infoMessage = ""
+    const infoSelector = ".info"
 
     const startMatch = function(p1, p2) {
         firstPlayer = p1
         secondPlayer = p2
 
         playerToMove = firstPlayer
+        infoMessage = `Match begins. ${playerToMove.name}'s move:`
 
-        return `Match begins. ${playerToMove.name}'s move:`
+        displayControler.updateVisual(infoSelector, infoMessage)
+        displayControler.updateVisual("#X>.name", firstPlayer.name)
+        displayControler.updateVisual("#O>.name", secondPlayer.name)
+        displayControler.displayTiles()
+        displayControler.toggleBoard(true)
     }
 
     const makeMove = function(pos) {
-        gameboard.updateState(pos, playerToMove.marker)
-        let outcome = ""
+        let marker = playerToMove.marker
+        const tileValue = gameboard.getState()[pos]
 
-        if (gameboard.someoneWon()) {
-            outcome = `${playerToMove.name} has won!`
-            playerToMove.updateScore()
-        }
-        else if (gameboard.isFull()) {
-            outcome = "It's a tie."
-        }
-        else {
-            if (playerToMove == firstPlayer) playerToMove = secondPlayer
-            else playerToMove = firstPlayer
-            outcome = `${playerToMove.name}'s move:`
-        }
+        if (!tileValue) {
+            gameboard.updateState(pos, marker)
+            displayControler.displayTiles()
 
-        return outcome
+            if (gameboard.someoneWon()) {
+                infoMessage = `${playerToMove.name} has won!`
+                playerToMove.updateScore()
+                displayControler.updateVisual(`#${marker}>.score`, playerToMove.getScore())
+                displayControler.toggleBoard(false)
+                gameboard.reset()
+            }
+            else if (gameboard.isFull()) {
+                infoMessage = "It's a tie."
+                displayControler.toggleBoard(false)
+                gameboard.reset()
+            }
+            else {
+                if (playerToMove == firstPlayer) playerToMove = secondPlayer
+                else playerToMove = firstPlayer
+                infoMessage = `${playerToMove.name}'s move:`
+            }
+
+            displayControler.updateVisual(infoSelector, infoMessage)
+        }
     }
 
     return { makeMove, startMatch }
 } ()
 
+const displayControler = function() {
+    const startBtn = document.getElementById("start")
+    const nextBtn = document.getElementById("next")
+    const dialog = document.querySelector("dialog")
+    const form = document.querySelector("form")
+    const boardDisplay = document.querySelector(".gameboard")
 
-const player1 = createPlayer("Bobi", "X")
-const player2 = createPlayer("Gagic", "O")
+    const displayTiles = function() {
+        boardDisplay.innerHTML = ""
 
-console.log(gameControler.startMatch(player1, player2))
-console.log(gameControler.makeMove("top-mid"))
-console.log(gameControler.makeMove("bot-mid"))
-console.log(gameControler.makeMove("top-left"))
-console.log(gameControler.makeMove("bot-left"))
-console.log(gameControler.makeMove("mid-left"))
-console.log(gameControler.makeMove("mid-mid"))
-console.log(gameControler.makeMove("bot-right"))
-console.log(gameControler.makeMove("top-right"))
-console.log(gameControler.makeMove("mid-right"))
+        for (const [index, value] of gameboard.getState().entries()) {
+            const tile = document.createElement("button")
+            const idPosition = `pos-${index}`
 
-gameboard.reset()
-console.log(gameboard.getState())
+            tile.setAttribute("class", "tile")
+            tile.setAttribute("id", idPosition)
+            tile.innerText = value
+
+            boardDisplay.appendChild(tile)
+        }
+    }
+
+    const takePlayerInput = function(event) {
+        const idString = event.target.closest(".tile").id
+        const position = parseInt(idString.split("-")[1])
+
+        gameControler.makeMove(position)
+    }
+
+    const updateVisual = function(selector, message) {
+        const element = document.querySelector(selector)
+        element.textContent = message
+    }
+
+    const toggleBoard = function(toggleSwitch) {
+        if (toggleSwitch) {
+            boardDisplay.addEventListener("click", takePlayerInput)
+        } else {
+            boardDisplay.removeEventListener("click", takePlayerInput)
+        }       
+    }
+
+    startBtn.addEventListener("click", function() {
+        dialog.showModal()
+    })
+
+    dialog.addEventListener("close", function() {
+        if (dialog.returnValue == "confirm") {
+            const data = new FormData(form)
+            const names = Object.fromEntries(data)
+            const player1 = createPlayer(names.player1, "X")
+            const player2 = createPlayer(names.player2, "O")
+            gameControler.startMatch(player1, player2)
+        }
+    })
+
+    nextBtn.addEventListener("click", function() {
+        displayTiles()
+        toggleBoard(true)
+    })
+
+    return { displayTiles, updateVisual, toggleBoard }
+} ()

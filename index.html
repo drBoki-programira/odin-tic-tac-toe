@@ -11,35 +11,33 @@
         <div class="header">Tic Tac Toe</div>
         <div class="buttons">
             <button id="start">start match</button>
-            <button id="game">another game</button>
-            <button id="finish">finis match</button>
+            <button id="next">another game</button>
+            <button id="end">finish match</button>
         </div>
         <div class="info">welcome to the game</div>
         <div class="scoreboard">
-            <div class="player" id="p1">
-                <div class="name">pipi</div>
+            <div class="player" id="X">
+                <div class="name">player 1</div>
                 <div class="score">0</div>
             </div>
             <div id="vs">
                 vs.
             </div>
-            <div class="player" id="p2">
-                <div class="name">gudi</div>
+            <div class="player" id="O">
+                <div class="name">player 2</div>
                 <div class="score">0</div>
             </div>
         </div>
-        <div class="gameboard">
-            <div class="tile" id="top-left">X</div>
-            <div class="tile" id="top-mid"></div>
-            <div class="tile" id="top-right">O</div>
-            <div class="tile" id="mid-left"></div>
-            <div class="tile" id="mid-mid">X</div>
-            <div class="tile" id="mid-left"></div>
-            <div class="tile" id="bot-left">O</div>
-            <div class="tile" id="bot-mid"></div>
-            <div class="tile" id="bot-right">X</div>
-        </div>
+        <div class="gameboard"></div>
     </div>
+    <dialog closedby="any">
+        <div>some text</div>
+        <form method="dialog">
+            <input type="text" name="player1" placeholder="Player 1 Name" maxlength=10>
+            <input type="text" name="player2" placeholder="Player 2 Name" maxlength=10>
+            <button type="submit" value="confirm">Confirm</button>
+        </form>
+    </dialog>
     <script src="script.js"></script>
 </body>
 </html>

@@ -27,3 +27,8 @@
     display: grid;
     place-content: center;
 }
+
+dialog[open] {
+    width: 400px;
+    margin: 200px auto;
+}
