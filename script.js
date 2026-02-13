@@ -205,6 +205,9 @@ const displayControler = function() {
             p2.setAttribute("name", player2.name)
             gameControler.startMatch(player1, player2)
             startBtn.disabled = true
+            startBtn.style.disabled = true
+        } else {
+            dialog.close()
         }
     })
 

@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tic Tac Toe</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Shizuru&family=Trade+Winds&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="main">
@@ -14,29 +17,29 @@
             <button id="next">Next Round</button>
             <button id="end">End Game</button>
         </div>
-        <div class="info">welcome to the game</div>
+        <div class="info">Welcome to the game! Grab a friend and let's finally settle who is better.</div>
         <div class="round">Round 0</div>
         <div class="scoreboard">
             <div class="player">
-                <div class="name">player 1</div>
+                <div class="name">Player 1</div>
                 <div class="score">0</div>
             </div>
             <div id="vs">
                 vs.
             </div>
             <div class="player">
-                <div class="name">player 2</div>
+                <div class="name">Player 2</div>
                 <div class="score">0</div>
             </div>
         </div>
         <div class="gameboard"></div>
     </div>
     <dialog closedby="any">
-        <div>some text</div>
+        <div>Enter player names and click confirm to start the game. Minimum number of characters is 3, maximum 10</div>
         <form method="dialog">
-            <input type="text" name="player1" placeholder="Player 1 Name" maxlength=10>
-            <input type="text" name="player2" placeholder="Player 2 Name" maxlength=10>
-            <button type="submit" value="confirm">Confirm</button>
+            <input type="text" name="player1" placeholder="Player 1" minlength=3 maxlength=10 required>
+            <input type="text" name="player2" placeholder="Player 2" minlength=3 maxlength=10 required>
+            <button id="submit" type="submit" value="confirm">START</button>
         </form>
     </dialog>
     <script src="script.js"></script>
