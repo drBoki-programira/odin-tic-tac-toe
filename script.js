@@ -146,15 +146,19 @@ const gameControler = function() {
     }
 
     const endGame = function() {
-        const messages = [
-            `That was quite a ride. Congrats to the winner - ${playerToMove.name}!`,
-            `Damn those moves were awesome. You win this one ${playerToMove.name}`,
-            `Game over! The winner is ${playerToMove.name}. What a bloodbath!`
-        ]
-
         if (firstPlayer.getScore() == secondPlayer.getScore()) {
             displayControler.updateVisual("What a game! Those moves were sick. The FUN won this game!")
         } else {
+
+            if (firstPlayer.getScore() > secondPlayer.getScore()) {
+                var winner = firstPlayer
+            } else {var winner = secondPlayer}
+            
+            const messages = [
+                `That was quite a ride. Congrats to the winner - ${winner.name}!`,
+                `Damn those moves were awesome. You win this one ${winner.name}!`,
+                `Game over! The winner is ${winner.name}. What a bloodbath!`
+            ]
             displayControler.updateVisual(messages[rng(messages.length)])
         }
         displayControler.updateVisual("Game Over", "r")
