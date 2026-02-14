@@ -106,8 +106,20 @@ const gameControler = function() {
         }
     }
 
+    const randomMoves = function() {
+        const randomInt = rng(9)
+        let randomInt2 = rng(9)
+
+        while (randomInt == randomInt2) randomInt2 = rng(9)
+        
+        makeMove(randomInt)
+        makeMove(randomInt2)
+        displayControler.updateVisual(`You two are TOO good. Have to put in some spice. ${playerToMove.name} continue.`)
+    }
+
     const nextRound = function() {
         roundCounter += 1
+        const ties = roundCounter - firstPlayer.getScore() - secondPlayer.getScore()
 
         if (roundCounter % 2 == 0) {
             playerToMove = secondPlayer
@@ -119,13 +131,18 @@ const gameControler = function() {
             secondPlayer.marker = "O"
         }
 
-        infoMessage = `New round starts. ${playerToMove.name}'s move:`
         displayControler.updateVisual(`${firstPlayer.name} (${firstPlayer.marker})`, `${firstPlayer.name}n`)
         displayControler.updateVisual(`${secondPlayer.name} (${secondPlayer.marker})`, `${secondPlayer.name}n`)
         displayControler.toggleBoard(true)
         displayControler.displayTiles()
-        displayControler.updateVisual(infoMessage)
         displayControler.updateVisual(`Round ${roundCounter}`, "r")
+        
+        if (ties <= 2) {
+            infoMessage = `New round starts. ${playerToMove.name} makes the first move.`
+            displayControler.updateVisual(infoMessage)
+        } else {
+            randomMoves()
+        }
     }
 
     const endGame = function() {
