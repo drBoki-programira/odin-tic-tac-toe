@@ -116,7 +116,7 @@
 }
 
 .player {
-    width: 100px;
+    width: 130px;
     background-color: rgb(32, 32, 32);
     color: rgb(222, 235, 247);
     padding: 5px;
@@ -189,7 +189,8 @@ input {
     margin: 10px 50px;
     grid-column: 1 / 3;
     background-image: linear-gradient(to right, #4e54c8, #8f94fb);
-    color: rgb(32, 32, 32);
+    color: yellow;
+    font-weight: 600;
     border: #4e54c8 2px ridge;
     border-radius: 1rem;
     padding: 5px;

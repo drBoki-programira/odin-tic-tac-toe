@@ -47,24 +47,26 @@ const gameControler = function() {
     let infoMessage = null
     let roundCounter = null
 
+    const rng = (range) => Math.floor(Math.random() * range)
+
     const startMatch = function(p1, p2) {
         firstPlayer = p1
         secondPlayer = p2
         roundCounter = 1
 
         playerToMove = firstPlayer
-        infoMessage = `Match begins. ${playerToMove.name}'s move:`
+        infoMessage = `A new game begins. Let's see what you got ${playerToMove.name}`
 
         displayControler.updateVisual(infoMessage)
         displayControler.updateVisual(`Round ${roundCounter}`, "r")
-        displayControler.updateVisual(firstPlayer.name, `${firstPlayer.name}n`)
-        displayControler.updateVisual(secondPlayer.name, `${secondPlayer.name}n`)
+        displayControler.updateVisual(`${firstPlayer.name} (${firstPlayer.marker})`, `${firstPlayer.name}n`)
+        displayControler.updateVisual(`${secondPlayer.name} (${secondPlayer.marker})`, `${secondPlayer.name}n`)
         displayControler.displayTiles()
         displayControler.toggleBoard(true)
     }
 
     const makeMove = function(pos) {
-        let marker = playerToMove.marker
+        const marker = playerToMove.marker
         const tileValue = gameboard.getState()[pos]
 
         if (!tileValue) {
@@ -72,7 +74,7 @@ const gameControler = function() {
             displayControler.displayTiles()
 
             if (gameboard.someoneWon()) {
-                infoMessage = `${playerToMove.name} has won!`
+                infoMessage = `${playerToMove.name} has won this round!`
                 playerToMove.updateScore()
                 displayControler.updateVisual(playerToMove.getScore(), `${playerToMove.name}s`)
                 displayControler.toggleBoard(false)
@@ -80,7 +82,7 @@ const gameControler = function() {
                 gameboard.reset()
             }
             else if (gameboard.isFull()) {
-                infoMessage = "It's a tie."
+                infoMessage = "It's a tie in this one."
                 displayControler.toggleBoard(false)
                 displayControler.toggleButtons()
                 gameboard.reset()
@@ -88,7 +90,16 @@ const gameControler = function() {
             else {
                 if (playerToMove == firstPlayer) playerToMove = secondPlayer
                 else playerToMove = firstPlayer
-                infoMessage = `${playerToMove.name}'s move:`
+                const messages = [
+                    `Let's see what you got ${playerToMove.name}!`,
+                    `Oh, snap! ${playerToMove.name} show them how it's done.`,
+                    `That whas a sick move! ${playerToMove.name} respond in kind!`,
+                    `${playerToMove.name}'s turn. We are all eyes.`,
+                    `Are you gonna take that ${playerToMove.name}? Have no mercy!`,
+                    `Alright now it's on. ${playerToMove.name} go!`,
+                    `Hmmm, better make this one count ${playerToMove.name}.`,
+                ]
+                infoMessage = messages[rng(messages.length)]
             }
 
             displayControler.updateVisual(infoMessage)
@@ -109,13 +120,30 @@ const gameControler = function() {
         }
 
         infoMessage = `New round starts. ${playerToMove.name}'s move:`
+        displayControler.updateVisual(`${firstPlayer.name} (${firstPlayer.marker})`, `${firstPlayer.name}n`)
+        displayControler.updateVisual(`${secondPlayer.name} (${secondPlayer.marker})`, `${secondPlayer.name}n`)
         displayControler.toggleBoard(true)
         displayControler.displayTiles()
         displayControler.updateVisual(infoMessage)
         displayControler.updateVisual(`Round ${roundCounter}`, "r")
     }
 
-    return { makeMove, startMatch, nextRound }
+    const endGame = function() {
+        const messages = [
+            `That was quite a ride. Congrats to the winner - ${playerToMove.name}!`,
+            `Damn those moves were awesome. You win this one ${playerToMove.name}`,
+            `Game over! The winner is ${playerToMove.name}. What a bloodbath!`
+        ]
+
+        if (firstPlayer.getScore() == secondPlayer.getScore()) {
+            displayControler.updateVisual("What a game! Those moves were sick. The FUN won this game!")
+        } else {
+            displayControler.updateVisual(messages[rng(messages.length)])
+        }
+        displayControler.updateVisual("Game Over", "r")
+    }
+
+    return { makeMove, startMatch, nextRound, endGame }
 } ()
 
 const displayControler = function() {
@@ -201,6 +229,8 @@ const displayControler = function() {
             const player1 = createPlayer(names.player1, "X")
             const player2 = createPlayer(names.player2, "O")
 
+            if (player1.name == player2.name) player2.name += "*"
+
             p1.setAttribute("name", player1.name)
             p2.setAttribute("name", player2.name)
             gameControler.startMatch(player1, player2)
@@ -218,7 +248,7 @@ const displayControler = function() {
     })
 
     endBtn.addEventListener("click", function() {
-        updateVisual("Game Over! Final Score")
+        gameControler.endGame()
         startBtn.disabled = false
         endBtn.disabled = true
         nextBtn.disabled = true
